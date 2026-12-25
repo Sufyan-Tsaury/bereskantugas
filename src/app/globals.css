@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: #2400FF;
+  --color-brand-hover: #1C00CC;
+  --color-ink: #09090B;
+  --color-canvas: #FAFAFA;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: #fafafa;
+  color: #09090b;
+  overflow-x: clip;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fafafa;
+  color: #171717;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #2400ff;
+  color: #ffffff;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1, h2, h3, h4, p, li {
+  overflow-wrap: anywhere;
+}
+
+/* ==================== SINGLE-ROW LARGE SERVICE MARQUEE ==================== */
+.marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track.is-running {
+    animation: marqueeScroll 34s linear infinite;
+  }
+  .marquee-viewport:hover .marquee-track.is-running,
+  .marquee-viewport:focus-within .marquee-track.is-running {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ==================== VERTICAL TIMELINE CONNECTOR ==================== */
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 44px;
+  bottom: -22px;
+  width: 1.5px;
+  background-color: #e5e5e5;
+}
+
+.timeline-item:last-child .timeline-dot::after {
+  display: none;
+}
+
+/* ==================== NATIVE DIALOG MODAL (Modern Web Guidance) ==================== */
+dialog.service-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.service-dialog::backdrop {
+  background-color: rgba(9, 9, 11, 0.65);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.service-dialog[open] {
+    animation: dialogReveal 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes dialogReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================== NATIVE DETAILS ACCORDION (Modern Web Guidance) ==================== */
+details.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item > summary .faq-chevron {
+  transform: rotate(0deg);
+}
+
+details.faq-item[open] > summary .faq-chevron {
+  transform: rotate(180deg);
+}
+
+details.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.faq-item > summary .faq-chevron {
+    transition: transform 0.22s ease;
+  }
+  details.faq-item::details-content {
+    transition: block-size 0.28s ease, content-visibility 0.28s ease, display 0.28s ease;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ==================== SAFE DOCK OFFSET ==================== */
+.dock-safe {
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
