@@ -12,7 +12,6 @@ import {
   FileText,
   MessageCircle,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import {
   FAQ_ITEMS,
@@ -76,27 +75,15 @@ export function HomeClient() {
           {/* ================= 1. CENTERED BRAND HERO ================= */}
           <header className="text-center flex flex-col items-center space-y-5">
             {/* Centered Brand Mark */}
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white shadow-[0_12px_28px_-8px_rgba(36,0,255,0.45)] bg-[#2400FF]">
-                <img
-                  src="/brand/logo-blue.png"
-                  alt="Logo Bereskan Tugas"
-                  width={80}
-                  height={80}
-                  fetchPriority="high"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-neutral-200/90 shadow-2xs text-xs font-bold text-neutral-800">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2400FF] opacity-60" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2400FF]" />
-                </span>
-                <span>bereskantugas</span>
-                <span className="text-neutral-300">•</span>
-                <span className="text-[#2400FF]">Open Order</span>
-              </div>
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white shadow-[0_12px_28px_-8px_rgba(36,0,255,0.45)] bg-[#2400FF]">
+              <img
+                src="/brand/logo-blue.png"
+                alt="Logo Bereskan Tugas"
+                width={80}
+                height={80}
+                fetchPriority="high"
+                className="w-full h-full object-cover"
+              />
             </div>
 
             {/* Hook Headline */}
@@ -133,10 +120,7 @@ export function HomeClient() {
 
             {/* Trust Micro-Line */}
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-1 text-xs text-neutral-500 font-medium">
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#2400FF]" aria-hidden="true" />
-                Gratis Konsultasi
-              </span>
+              <span>Gratis Konsultasi</span>
               <span className="hidden sm:inline text-neutral-300">•</span>
               <span>Garansi Revisi</span>
               <span className="hidden sm:inline text-neutral-300">•</span>
@@ -146,10 +130,7 @@ export function HomeClient() {
 
           {/* ================= 2. SINGLE-ROW LARGE IMAGE MARQUEE ================= */}
           <section aria-label="Layanan berjalan" className="space-y-3">
-            <ServiceMarquee
-              services={SERVICES}
-              onSelectService={(service) => setActiveService(service)}
-            />
+            <ServiceMarquee services={SERVICES} />
           </section>
 
           {/* ================= 3. KENAPA BERESKAN TUGAS ================= */}

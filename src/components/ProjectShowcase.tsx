@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, FileText, Globe2, Sparkles } from "lucide-react";
+import { ArrowUpRight, FileText, Globe2 } from "lucide-react";
 import { SHOWCASE_ITEMS, type ShowcaseItem } from "@/data/content";
 
 type FilterType = "semua" | "digital" | "dokumen";
@@ -95,8 +95,7 @@ export function ProjectShowcase() {
                         {item.categoryTag}
                       </span>
                       {item.highlightBadge && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2400FF]/10 text-[#2400FF]">
-                          <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
+                        <span className="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2400FF]/10 text-[#2400FF]">
                           {item.highlightBadge}
                         </span>
                       )}

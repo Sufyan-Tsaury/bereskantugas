@@ -77,10 +77,6 @@ h1, h2, h3, h4, p, li {
   .marquee-track.is-running {
     animation: marqueeScroll 34s linear infinite;
   }
-  .marquee-viewport:hover .marquee-track.is-running,
-  .marquee-viewport:focus-within .marquee-track.is-running {
-    animation-play-state: paused;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
