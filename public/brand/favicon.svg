@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Bereskan Tugas Favicon">
+  <title>Bereskan Tugas — Favicon (#2400FF Brand Blue)</title>
+  <!-- Brand Blue #2400FF tile pops clearly on both light & dark browser tabs -->
+  <rect width="512" height="512" rx="112" fill="#2400FF"/>
+
+  <defs>
+    <mask id="doc-cutout-fav">
+      <rect width="512" height="512" fill="#FFFFFF"/>
+      <circle cx="332" cy="344" r="102" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#doc-cutout-fav)">
+    <path d="M138 86 H262 L334 158 V370 A34 34 0 0 1 300 404 H138 A34 34 0 0 1 104 370 V120 A34 34 0 0 1 138 86 Z" fill="#FFFFFF"/>
+    <path d="M262 86 V140 A18 18 0 0 0 280 158 H334 L262 86 Z" fill="#C7D2FE"/>
+    <rect x="144" y="190" width="128" height="28" rx="14" fill="#2400FF"/>
+    <rect x="144" y="242" width="88" height="28" rx="14" fill="#2400FF"/>
+  </g>
+
+  <circle cx="332" cy="344" r="82" fill="#0B1220"/>
+  <path d="M294 346 L320 372 L372 320" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
