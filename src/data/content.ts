@@ -310,43 +310,8 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
   },
   {
-    id: "tobiquest",
-    codeBadge: "WEB / 01",
-    title: "TobiQuest",
-    subtitle: "Juara 1 M-One Telkomsel 2026",
-    category: "digital",
-    categoryTag: "Website & AI",
-    highlightBadge: "Juara 1 Telkomsel 2026",
-    summary:
-      "Platform belajar SD interaktif dengan Lite Mode (<500 KB) untuk jaringan terbatas dan Web Speech AI Mentor.",
-    details:
-      "Aplikasi web edukasi ringan yang dirancang cepat untuk daerah 3T dan dilengkapi mentor suara interaktif berbasis browser.",
-    specLabel: "HIGHLIGHT PROYEK",
-    specText:
-      "Arsitektur Next.js super ringan (<500 KB), navigasi ramah anak, dan panduan suara AI langsung di browser.",
-    tags: ["Next.js", "Web Speech", "Responsive"],
-    liveUrl: "https://tobiquest.vercel.app",
-  },
-  {
-    id: "portal-hka",
-    codeBadge: "WEB / 02",
-    title: "Portal Kelas HK A",
-    subtitle: "Sistem Informasi Kelas Terpadu",
-    category: "digital",
-    categoryTag: "Web App",
-    summary:
-      "Portal akademik terpadu untuk presensi digital real-time, jadwal perkuliahan dinamis, dan arsip 11 mata kuliah.",
-    details:
-      "Sistem informasi kelas berbasis Supabase yang memudahkan mahasiswa mengakses jadwal, kehadiran, dan repositori materi kuliah.",
-    specLabel: "HIGHLIGHT PROYEK",
-    specText:
-      "Integrasi database Supabase, kontrol akses NIM terverifikasi, serta arsip materi 11 mata kuliah terstruktur.",
-    tags: ["React", "Supabase", "Dashboard"],
-    liveUrl: "https://hukum-keluarga-a-2025.vercel.app/",
-  },
-  {
     id: "iloveqyu",
-    codeBadge: "WEB / 03",
+    codeBadge: "WEB / 01",
     title: "iLoveQyu PWA",
     subtitle: "100% Client-Side PDF Tools",
     category: "digital",

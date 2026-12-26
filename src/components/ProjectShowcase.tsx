@@ -188,8 +188,10 @@ export function ProjectShowcase() {
                       src={item.samplePreview.thumb}
                       alt={`Pratinjau ${item.title}`}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top select-none"
+                      draggable={false}
+                      className="w-full h-full object-cover object-top no-image-overlay"
                     />
+                    <span aria-hidden="true" className="absolute inset-0 z-[1]" />
                   </div>
                 ) : (
                   <WebPreviewVisual item={item} />

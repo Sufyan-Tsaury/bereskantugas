@@ -28,7 +28,7 @@ export function ServiceMarquee({ services }: ServiceMarqueeProps) {
                   width={500}
                   height={240}
                   draggable={false}
-                  className="w-full h-full object-contain p-2 sm:p-2.5 select-none"
+                  className="w-full h-full object-contain p-2 sm:p-2.5 no-image-overlay"
                 />
               </div>
             ))}
@@ -47,7 +47,7 @@ export function ServiceMarquee({ services }: ServiceMarqueeProps) {
                   height={240}
                   loading="lazy"
                   draggable={false}
-                  className="w-full h-full object-contain p-2 sm:p-2.5 select-none"
+                  className="w-full h-full object-contain p-2 sm:p-2.5 no-image-overlay"
                 />
               </div>
             ))}

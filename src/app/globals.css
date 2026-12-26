@@ -191,3 +191,12 @@ details.faq-item:not([open])::details-content {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ==================== DISABLE BROWSER VISUAL SEARCH / IMAGE HOVER OVERLAYS ==================== */
+.no-image-overlay {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}

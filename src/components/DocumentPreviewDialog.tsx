@@ -169,11 +169,12 @@ export function DocumentPreviewDialog({
                 src={activePage.src}
                 alt={`${item.title} — ${isLandscape ? "Slide" : "Halaman"} ${activePage.page}`}
                 draggable={false}
-                className="w-full h-auto block select-none"
+                className="w-full h-auto block no-image-overlay"
               />
+              <span aria-hidden="true" className="absolute inset-0 z-[1]" />
 
               {/* Subtle Top-Left Page Status Badge */}
-              <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-950/80 text-white text-[10px] font-bold backdrop-blur-xs">
+              <div className="absolute top-2.5 left-2.5 z-[2] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-950/80 text-white text-[10px] font-bold backdrop-blur-xs">
                 {activePage.blurred && (
                   <Lock className="w-3 h-3 text-neutral-300" aria-hidden="true" />
                 )}

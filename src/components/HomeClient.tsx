@@ -75,15 +75,17 @@ export function HomeClient() {
           {/* ================= 1. CENTERED BRAND HERO ================= */}
           <header className="text-center flex flex-col items-center space-y-5">
             {/* Centered Brand Mark */}
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white shadow-[0_12px_28px_-8px_rgba(36,0,255,0.45)] bg-[#2400FF]">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white shadow-[0_12px_28px_-8px_rgba(36,0,255,0.45)] bg-[#2400FF]">
               <img
                 src="/brand/logo-blue.png"
                 alt="Logo Bereskan Tugas"
                 width={80}
                 height={80}
                 fetchPriority="high"
-                className="w-full h-full object-cover"
+                draggable={false}
+                className="w-full h-full object-cover no-image-overlay"
               />
+              <span aria-hidden="true" className="absolute inset-0 z-[1]" />
             </div>
 
             {/* Hook Headline */}
