@@ -12,7 +12,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -26,17 +26,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://bereskantugas.com"
   ),
-  title: "Bereskan Tugas — Solusi Dokumen, Website & Pemrograman",
+  title: "Bereskan Tugas — Solusi Dokumen Akademik, Slide & Website",
   description:
-    "Deadline mepet? Serahin aja, biar rapi & beres. Kantor virtual solusi artikel, makalah, laprak, PPT, layout Word, website, coding, dan debugging.",
+    "Deadline mepet? Serahin aja, biar rapi & beres. Studio digital solusi artikel, makalah, resume, laprak, PPT, layouting Word, website, dan coding.",
   keywords: [
     "bereskantugas",
+    "jasa makalah",
     "jasa layout word",
     "jasa website",
     "jasa ppt",
     "laporan praktikum",
-    "debugging kode",
-    "makalah rapi",
+    "jasa resume",
+    "jasa coding",
   ],
   icons: {
     icon: [
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bereskan Tugas — Bukan Cuma Selesai, Tapi Rapi.",
     description:
-      "Solusi cepat untuk artikel, makalah, laprak, PPT, layout Word, website, coding, dan debugging. Konsultasi gratis via WhatsApp.",
+      "Solusi cepat dan terstruktur untuk artikel, makalah, resume, laprak, PPT, layouting Word, website, dan coding. Konsultasi gratis via WhatsApp.",
     type: "website",
     locale: "id_ID",
     images: [
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
         url: "/brand/og-banner.png",
         width: 1200,
         height: 630,
-        alt: "Bereskan Tugas — Dokumen, Website & Pemrograman",
+        alt: "Bereskan Tugas — Dokumen Akademik, Slide & Website",
       },
     ],
   },
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Bereskan Tugas — Bukan Cuma Selesai, Tapi Rapi.",
     description:
-      "Dari makalah, laprak, PPT, sampai website & debugging kode — rapi, cepat, siap kumpul.",
+      "Dari artikel, makalah, resume, laprak, PPT, layouting sampai website & coding — rapi, cepat, siap kumpul.",
     images: ["/brand/og-banner.png"],
   },
 };
@@ -79,7 +80,7 @@ export default function RootLayout({
       lang="id"
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#fafafa] text-neutral-900 font-sans relative pb-32">
+      <body className="min-h-screen text-slate-800 font-sans relative">
         {children}
       </body>
     </html>

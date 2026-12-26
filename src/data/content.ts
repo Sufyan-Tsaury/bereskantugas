@@ -7,11 +7,14 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+export type ServiceGroupId = "akademik" | "visual" | "web";
+
 export interface ServiceItem {
   id: string;
   title: string;
   shortLabel: string;
   category: "dokumen" | "digital";
+  groupId: ServiceGroupId;
   categoryLabel: string;
   marqueeImage: string;
   summary: string;
@@ -26,15 +29,16 @@ export const SERVICES: ServiceItem[] = [
     title: "Artikel",
     shortLabel: "ARTIKEL",
     category: "dokumen",
-    categoryLabel: "Dokumen & Akademik",
+    groupId: "akademik",
+    categoryLabel: "Dokumen Akademik",
     marqueeImage: "/marquee/1.webp",
-    summary: "Penyusunan & penyuntingan artikel ilmiah, populer, atau opini terstruktur.",
+    summary: "Penyusunan & penyuntingan artikel ilmiah, jurnal, atau opini terstruktur.",
     description:
       "Bantu menyusun, merapikan alur argumen, hingga menyunting artikel ilmiah maupun populer agar enak dibaca, koheren, dan sesuai kaidah bahasa.",
     deliverables: [
-      "Struktur pendahuluan, pembahasan, dan penutup yang mengalir rapi",
-      "Penyesuaian gaya bahasa akademik atau semi-populer sesuai kebutuhan",
-      "Cek konsistensi istilah, ejaan (EYD V), dan kelengkapan referensi",
+      "Struktur abstrak, pendahuluan, pembahasan, dan penutup yang mengalir rapi",
+      "Penyesuaian gaya bahasa akademik (EYD V) atau semi-populer sesuai template",
+      "Pengecekan konsistensi istilah, sitasi, dan kelengkapan referensi",
     ],
     outputFormat: "DOCX / PDF siap kumpul atau publikasi",
   },
@@ -43,7 +47,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Makalah",
     shortLabel: "MAKALAH",
     category: "dokumen",
-    categoryLabel: "Dokumen & Akademik",
+    groupId: "akademik",
+    categoryLabel: "Dokumen Akademik",
     marqueeImage: "/marquee/2.webp",
     summary: "Penyusunan makalah lengkap dengan format rapi, sitasi, dan daftar pustaka.",
     description:
@@ -56,18 +61,37 @@ export const SERVICES: ServiceItem[] = [
     outputFormat: "DOCX (editable rapi) + PDF",
   },
   {
+    id: "resume",
+    title: "Resume & Ringkasan",
+    shortLabel: "RESUME",
+    category: "dokumen",
+    groupId: "akademik",
+    categoryLabel: "Dokumen Akademik",
+    marqueeImage: "/marquee/3.webp",
+    summary: "Ringkasan materi jurnal, buku, atau CV/resume profesional yang padat & jelas.",
+    description:
+      "Bantu merangkum bacaan jurnal, bab buku kuliah, atau menyusun resume/CV modern agar poin-poin inti langsung terbaca jelas tanpa bertele-tele.",
+    deliverables: [
+      "Intisari materi terstruktur dengan poin utama, temuan, dan kesimpulan akurat",
+      "Tersedia untuk resume jurnal/buku kuliah maupun CV ATS-friendly",
+      "Bahasa ringkas, baku, dan tata letak bersih siap cetak atau unggah",
+    ],
+    outputFormat: "DOCX + PDF siap pakai",
+  },
+  {
     id: "website",
     title: "Website",
     shortLabel: "WEBSITE",
     category: "digital",
+    groupId: "web",
     categoryLabel: "Web & Pemrograman",
-    marqueeImage: "/marquee/3.webp",
-    summary: "Landing page, portofolio, sistem kelas, hingga aplikasi web modern responsif.",
+    marqueeImage: "/marquee/4.webp",
+    summary: "Landing page, portofolio, sistem informasi, hingga aplikasi web modern.",
     description:
       "Pembuatan website cepat dan responsif di HP maupun desktop—mulai dari landing page UMKM, web portofolio, portal organisasi, sampai web app interaktif.",
     deliverables: [
-      "Desain bersih, responsif mobile-first, dan cepat diakses",
-      "Dibangun dengan stack modern (Next.js, React, Tailwind CSS, atau HTML/CSS/JS)",
+      "Desain modern, responsif mobile-first, dan cepat diakses",
+      "Dibangun dengan stack terkini (Next.js, React, Tailwind CSS, atau HTML/CSS/JS)",
       "Bantuan deploy online (Vercel/Netlify) + source code rapi",
     ],
     outputFormat: "Source code rapi + link live siap akses",
@@ -77,9 +101,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Laprak (Laporan Praktikum)",
     shortLabel: "LAPRAK",
     category: "dokumen",
-    categoryLabel: "Dokumen & Akademik",
-    marqueeImage: "/marquee/4.webp",
-    summary: "Penataan laporan praktikum, tabel hasil pengamatan, dan pembahasan sistematis.",
+    groupId: "akademik",
+    categoryLabel: "Dokumen Akademik",
+    marqueeImage: "/marquee/5.webp",
+    summary: "Penataan laporan praktikum, tabel hasil pengamatan, dan analisis sistematis.",
     description:
       "Merapikan laporan praktikum teknik, komputer, maupun sains agar tabel, gambar, langkah kerja, analisis hasil, dan kesimpulan tersaji jelas.",
     deliverables: [
@@ -94,11 +119,12 @@ export const SERVICES: ServiceItem[] = [
     title: "PPT (Slide Presentasi)",
     shortLabel: "PPT",
     category: "dokumen",
-    categoryLabel: "Dokumen & Akademik",
-    marqueeImage: "/marquee/5.webp",
+    groupId: "visual",
+    categoryLabel: "Visual & Tata Letak",
+    marqueeImage: "/marquee/6.webp",
     summary: "Desain slide presentasi modern, visual bersih, dan nyaman dipresentasikan.",
     description:
-      "Ubah materi teks yang panjang menjadi slide presentasi yang ringkas, terstruktur secara visual, dan terlihat profesional saat dipresentasikan di kelas atau rapat.",
+      "Ubah materi teks panjang menjadi slide presentasi yang ringkas, terstruktur secara visual, dan terlihat profesional saat dipresentasikan di kelas atau seminar.",
     deliverables: [
       "Hierarki visual jelas: poin padat, ikon rapi, tidak penuh teks menumpuk",
       "Konsisten palet warna dan tipografi dari slide pembuka sampai penutup",
@@ -107,30 +133,14 @@ export const SERVICES: ServiceItem[] = [
     outputFormat: "PPTX / Canva + PDF backup",
   },
   {
-    id: "layout",
-    title: "Layout & Rapikan Word",
-    shortLabel: "LAYOUT",
-    category: "dokumen",
-    categoryLabel: "Dokumen & Akademik",
-    marqueeImage: "/marquee/6.webp",
-    summary: "Merapikan skripsi, buku ajar, daftar isi otomatis, margin, dan penomoran.",
-    description:
-      "Punya naskah yang isinya sudah jadi tapi format MS Word-nya berantakan? Kami rapikan menyeluruh menggunakan Heading Style dan pengaturan otomatis.",
-    deliverables: [
-      "Daftar isi, daftar tabel, dan daftar gambar 100% otomatis (klik langsung update)",
-      "Perbaikan margin, spasi, header/footer, dan penomoran halaman berbeda tiap bab",
-      "Standarisasi tampilan tabel, gambar, kutipan, dan kerapian cetak",
-    ],
-    outputFormat: "DOCX terformat otomatis + PDF",
-  },
-  {
     id: "coding",
     title: "Coding & Tugas Program",
     shortLabel: "CODING",
     category: "digital",
+    groupId: "web",
     categoryLabel: "Web & Pemrograman",
     marqueeImage: "/marquee/7.webp",
-    summary: "Pembuatan program web, Python, JavaScript, hingga struktur database & algoritma.",
+    summary: "Pembuatan program web, Python, JavaScript, hingga database & algoritma.",
     description:
       "Bantuan pengerjaan tugas pemrograman, skrip otomatisasi, fitur web interaktif, hingga integrasi database dengan kode yang bersih dan mudah dipahami.",
     deliverables: [
@@ -141,21 +151,121 @@ export const SERVICES: ServiceItem[] = [
     outputFormat: "Repository / ZIP + panduan run",
   },
   {
-    id: "debugging",
-    title: "Debugging & Fix Error",
-    shortLabel: "DEBUGGING",
-    category: "digital",
-    categoryLabel: "Web & Pemrograman",
+    id: "layout",
+    title: "Layouting & Rapikan Word",
+    shortLabel: "LAYOUTING",
+    category: "dokumen",
+    groupId: "visual",
+    categoryLabel: "Visual & Tata Letak",
     marqueeImage: "/marquee/8.webp",
-    summary: "Perbaikan bug kode, error build/deploy, tampilan berantakan, dan fitur macet.",
+    summary: "Merapikan skripsi, buku ajar, daftar isi otomatis, margin, dan penomoran.",
     description:
-      "Proyek coding sudah jalan tapi mentok di error atau tampilan HP rusak? Kami bantu lacak akar masalahnya, perbaiki kodenya, dan jelaskan penyebabnya.",
+      "Punya naskah yang isinya sudah jadi tapi format MS Word-nya berantakan? Kami rapikan menyeluruh menggunakan Heading Style dan pengaturan otomatis.",
     deliverables: [
-      "Identifikasi akar error (console, build, API, layout CSS, atau logika fungsi)",
-      "Perbaikan kode langsung tanpa merusak fitur lain yang sudah berjalan",
-      "Ringkasan singkat penyebab bug dan apa yang diperbaiki",
+      "Daftar isi, daftar tabel, dan daftar gambar 100% otomatis (klik langsung update)",
+      "Perbaikan margin, spasi, header/footer, dan penomoran halaman berbeda tiap bab",
+      "Standarisasi tampilan tabel, gambar, kutipan, dan kerapian cetak",
     ],
-    outputFormat: "Kode terperbaiki + catatan fix",
+    outputFormat: "DOCX terformat otomatis + PDF",
+  },
+];
+
+export interface ServiceGroup {
+  id: ServiceGroupId;
+  title: string;
+  subtitle: string;
+  serviceIds: string[];
+}
+
+export const SERVICE_GROUPS: ServiceGroup[] = [
+  {
+    id: "akademik",
+    title: "Dokumen Akademik",
+    subtitle: "Penulisan & penyusunan ilmiah terstandar",
+    serviceIds: ["artikel", "makalah", "resume", "laprak"],
+  },
+  {
+    id: "visual",
+    title: "Visual & Tata Letak",
+    subtitle: "Presentasi menarik & formatting Word presisi",
+    serviceIds: ["ppt", "layout"],
+  },
+  {
+    id: "web",
+    title: "Web & Pemrograman",
+    subtitle: "Aplikasi web responsif & kode terstruktur",
+    serviceIds: ["website", "coding"],
+  },
+];
+
+export interface ProcessVideoItem {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  duration: string;
+  src: string;
+  poster: string;
+}
+
+export const PROCESS_VIDEOS: ProcessVideoItem[] = [
+  {
+    id: "proses-makalah",
+    badge: "DOKUMEN & LAYOUT",
+    title: "Proses Pengerjaan Makalah & Tata Letak Otomatis",
+    description:
+      "Cuplikan 15 detik penataan struktur bab, penomoran Romawi–Arab, sitasi otomatis, hingga dokumen siap cetak.",
+    duration: "00:15",
+    src: "/videos/proses-makalah.mp4",
+    poster: "/videos/poster-makalah.webp",
+  },
+  {
+    id: "proses-coding",
+    badge: "WEB & CODING",
+    title: "Proses Pengerjaan Website & Pemrograman",
+    description:
+      "Cuplikan 15 detik penulisan kode terstruktur, build komponen responsif, hingga pengecekan tampilan desktop & HP.",
+    duration: "00:15",
+    src: "/videos/proses-coding.mp4",
+    poster: "/videos/poster-coding.webp",
+  },
+];
+
+export interface BenefitItem {
+  number: string;
+  accent: "blue" | "green";
+  title: string;
+  description: string;
+}
+
+export const BENEFITS: BenefitItem[] = [
+  {
+    number: "01",
+    accent: "blue",
+    title: "Format Presisi & Siap Kumpul",
+    description:
+      "Margin, spasi, daftar isi otomatis, sitasi Mendeley, hingga struktur kode dicek ulang sebelum dikirim.",
+  },
+  {
+    number: "02",
+    accent: "green",
+    title: "Tepat Waktu Sesuai Deadline",
+    description:
+      "Estimasi pengerjaan transparan sejak awal dengan update progres jelas—tanpa drama mepet menit akhir.",
+  },
+  {
+    number: "03",
+    accent: "blue",
+    title: "Garansi Revisi Sesuai Brief",
+    description:
+      "Ada penyesuaian minor dari dosen atau catatan tambahan sesuai kesepakatan awal? Kami bantu bereskan.",
+  },
+  {
+    number: "04",
+    accent: "green",
+    title: "Privasi File & Identitas Aman",
+    description:
+      "Seluruh dokumen, kode, dan identitas klien dijaga kerahasiaannya serta tidak pernah dibagikan tanpa izin.",
   },
 ];
 
@@ -330,6 +440,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
 
 export interface TimelineStep {
   step: string;
+  accent: "green" | "blue" | "navy";
   title: string;
   subtitle: string;
   description: string;
@@ -338,31 +449,35 @@ export interface TimelineStep {
 export const ORDER_STEPS: TimelineStep[] = [
   {
     step: "01",
+    accent: "green",
     title: "Kirim Detail & Deadline",
-    subtitle: "Konsultasi Gratis via WhatsApp",
+    subtitle: "Konsultasi Gratis via WA",
     description:
-      "Chat kebutuhanmu (jenis layanan, file panduan/rubrik jika ada, dan target deadline). Belum yakin butuh layanan apa? Konsultasi dulu, gratis.",
+      "Kirim jenis tugas, file panduan/rubrik jika ada, dan target deadline. Belum yakin pilih layanan mana? Tanya dulu, gratis.",
   },
   {
     step: "02",
-    title: "Estimasi Harga & Kesepakatan",
+    accent: "blue",
+    title: "Estimasi & Kesepakatan",
     subtitle: "Transparan di Awal",
     description:
-      "Kami kirim estimasi biaya dan waktu pengerjaan yang jelas sesuai tingkat kerumitan—tanpa biaya tersembunyi.",
+      "Kami sampaikan estimasi biaya dan waktu pengerjaan secara jelas sesuai tingkat kerumitan—tanpa biaya tersembunyi.",
   },
   {
     step: "03",
+    accent: "navy",
     title: "Pengerjaan & Cek Kualitas",
     subtitle: "Terstruktur & Teliti",
     description:
-      "Proyek dikerjakan rapi sesuai format atau spesifikasi kode, lalu melewati pengecekan akhir sebelum diserahkan.",
+      "Tugas dikerjakan rapi mengikuti format atau spesifikasi kode, lalu melewati pengecekan akhir sebelum diserahkan.",
   },
   {
     step: "04",
-    title: "Serah Terima & Garansi Revisi",
+    accent: "green",
+    title: "Serah Terima & Revisi",
     subtitle: "File Siap Pakai",
     description:
-      "Hasil akhir dikirim lengkap sesuai format yang diminta. Jika ada penyesuaian minor sesuai brief awal, kami bantu revisi sampai beres.",
+      "File akhir dikirim lengkap sesuai format yang diminta. Jika ada revisi minor sesuai brief awal, kami bantu sampai beres.",
   },
 ];
 
@@ -375,12 +490,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Berapa lama waktu pengerjaannya? Bisa untuk deadline mepet?",
     answer:
-      "Waktu pengerjaan menyesuaikan jenis dan kerumitan proyek. Untuk perapian layout Word, PPT, atau debugging ringan biasanya bisa selesai dalam hitungan jam hingga 1 hari. Untuk website atau dokumen panjang, estimasi pastinya kami sampaikan di awal sebelum deal.",
+      "Waktu pengerjaan menyesuaikan jenis dan kerumitan proyek. Untuk layouting Word, resume, atau PPT biasanya bisa selesai dalam hitungan jam hingga 1 hari. Untuk website atau makalah panjang, estimasi pastinya kami sampaikan di awal sebelum deal.",
   },
   {
     question: "Apakah hasil pengerjaan bisa direvisi kalau ada yang perlu disesuaikan?",
     answer:
-      "Bisa. Setiap order dilengkapi garansi revisi sesuai kesepakatan brief awal (misalnya penyesuaian format, typo, atau perbaikan bug minor) agar hasilnya benar-benar siap pakai.",
+      "Bisa. Setiap order dilengkapi garansi revisi sesuai kesepakatan brief awal (misalnya penyesuaian format, typo, atau perbaikan tampilan) agar hasilnya benar-benar siap pakai.",
   },
   {
     question: "Apakah privasi file dan data klien aman?",

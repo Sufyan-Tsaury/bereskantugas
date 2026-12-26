@@ -3,8 +3,12 @@
 @theme inline {
   --color-brand: #2400FF;
   --color-brand-hover: #1C00CC;
-  --color-ink: #09090B;
-  --color-canvas: #FAFAFA;
+  --color-navy: #0A1647;
+  --color-navy-mid: #10226B;
+  --color-ice: #EEF4FF;
+  --color-emerald-accent: #16A34A;
+  --color-ink: #0A1647;
+  --color-canvas: #F4F7FF;
   --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 }
@@ -18,14 +22,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background-color: #fafafa;
-  color: #09090b;
+  background-color: #f4f7ff;
+  color: #0a1647;
   overflow-x: clip;
 }
 
 body {
-  background-color: #fafafa;
-  color: #171717;
+  background: linear-gradient(180deg, #eef3ff 0%, #f7faff 40%, #ffffff 100%);
+  color: #1e293b;
   font-family: var(--font-sans);
   overflow-x: clip;
 }
@@ -43,24 +47,30 @@ h1, h2, h3, h4, p, li {
   overflow-wrap: anywhere;
 }
 
+/* ==================== REFERENCE CORNER DOT GRID ==================== */
+.ref-dot-grid {
+  background-image: radial-gradient(rgba(36, 0, 255, 0.24) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
 /* ==================== SINGLE-ROW LARGE SERVICE MARQUEE ==================== */
 .marquee-viewport {
   position: relative;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  gap: 1rem;
+  gap: 1.125rem;
 }
 
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.125rem;
   flex-shrink: 0;
 }
 
@@ -69,13 +79,13 @@ h1, h2, h3, h4, p, li {
     transform: translateX(0);
   }
   100% {
-    transform: translateX(calc(-50% - 0.5rem));
+    transform: translateX(calc(-50% - 0.5625rem));
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track.is-running {
-    animation: marqueeScroll 34s linear infinite;
+    animation: marqueeScroll 36s linear infinite;
   }
 }
 
@@ -91,33 +101,14 @@ h1, h2, h3, h4, p, li {
   }
 }
 
-/* ==================== VERTICAL TIMELINE CONNECTOR ==================== */
-.timeline-item {
-  position: relative;
-}
-
-.timeline-dot::after {
-  content: "";
-  position: absolute;
-  left: 19px;
-  top: 44px;
-  bottom: -22px;
-  width: 1.5px;
-  background-color: #e5e5e5;
-}
-
-.timeline-item:last-child .timeline-dot::after {
-  display: none;
-}
-
 /* ==================== NATIVE DIALOG MODAL (Modern Web Guidance) ==================== */
 dialog.service-dialog:modal {
   overscroll-behavior: contain;
 }
 
 dialog.service-dialog::backdrop {
-  background-color: rgba(9, 9, 11, 0.65);
-  backdrop-filter: blur(4px);
+  background-color: rgba(10, 22, 71, 0.72);
+  backdrop-filter: blur(5px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -175,11 +166,6 @@ details.faq-item:not([open])::details-content {
     transition: block-size 0.28s ease, content-visibility 0.28s ease, display 0.28s ease;
     transition-behavior: allow-discrete;
   }
-}
-
-/* ==================== SAFE DOCK OFFSET ==================== */
-.dock-safe {
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* ==================== HIDDEN SCROLLBAR FOR HORIZONTAL CAROUSEL ==================== */
