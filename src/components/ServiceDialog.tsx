@@ -87,6 +87,7 @@ export function ServiceDialog({
   return (
     <dialog
       ref={dialogRef}
+      data-lenis-prevent
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby="service-dialog-title"
       className="service-dialog m-auto p-0 rounded-3xl max-w-lg w-[calc(100%-1.5rem)] bg-white text-[#0A1647] shadow-2xl border border-blue-950/15 overflow-hidden"

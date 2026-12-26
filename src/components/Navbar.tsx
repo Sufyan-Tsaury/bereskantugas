@@ -21,7 +21,7 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-blue-950/10">
+    <header className="sticky top-0 z-50 w-full bg-white border-b border-blue-950/10 shadow-[0_2px_10px_-6px_rgba(10,22,71,0.12)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
         {/* Brand */}
         <a

@@ -61,7 +61,7 @@ function VideoCard({ video }: { video: ProcessVideoItem }) {
           src={video.src}
           poster={video.poster}
           playsInline
-          preload="metadata"
+          preload="none"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           onEnded={() => setIsPlaying(false)}
@@ -81,7 +81,7 @@ function VideoCard({ video }: { video: ProcessVideoItem }) {
         />
 
         {/* Top-Left Category Badge */}
-        <span className="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#0A1647]/85 border border-white/15 font-mono text-[10px] font-bold tracking-wider text-emerald-300 backdrop-blur-xs">
+        <span className="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#0A1647]/92 border border-white/15 font-mono text-[10px] font-bold tracking-wider text-emerald-300">
           {video.badge}
         </span>
 
@@ -172,17 +172,13 @@ function VideoCard({ video }: { video: ProcessVideoItem }) {
 
 export function VideoShowcase() {
   return (
-    <div className="relative rounded-[2rem] bg-[#0A1647] text-white p-6 sm:p-10 lg:p-12 overflow-hidden shadow-[0_28px_70px_-30px_rgba(10,22,71,0.55)] border border-white/10">
-      {/* Subtle geometric accent glow (unified brand blue & emerald) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#2400FF]/25 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#22C55E]/15 blur-3xl"
-      />
-
+    <div
+      className="relative rounded-[2rem] bg-[#0A1647] text-white p-6 sm:p-10 lg:p-12 overflow-hidden shadow-[0_20px_48px_-26px_rgba(10,22,71,0.5)] border border-white/10"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 92% 8%, rgba(36, 0, 255, 0.32), transparent 42%), radial-gradient(circle at 8% 92%, rgba(34, 197, 94, 0.16), transparent 40%)",
+      }}
+    >
       <div className="relative z-10 space-y-7 sm:space-y-8">
         {/* Header */}
         <div className="max-w-2xl space-y-3">

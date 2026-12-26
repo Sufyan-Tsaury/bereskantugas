@@ -114,6 +114,7 @@ export function DocumentPreviewDialog({
   return (
     <dialog
       ref={dialogRef}
+      data-lenis-prevent
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby="doc-preview-title"
       onClose={onClose}

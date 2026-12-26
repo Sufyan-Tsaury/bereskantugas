@@ -13,10 +13,16 @@
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 html {
@@ -57,6 +63,7 @@ h1, h2, h3, h4, p, li {
 .marquee-viewport {
   position: relative;
   overflow: hidden;
+  contain: layout paint;
   -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
@@ -76,15 +83,16 @@ h1, h2, h3, h4, p, li {
 
 @keyframes marqueeScroll {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(calc(-50% - 0.5625rem));
+    transform: translate3d(calc(-50% - 0.5625rem), 0, 0);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track.is-running {
+    will-change: transform;
     animation: marqueeScroll 36s linear infinite;
   }
 }

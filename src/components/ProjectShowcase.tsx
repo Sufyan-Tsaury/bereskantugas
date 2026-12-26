@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion } from "motion/react";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -124,20 +123,13 @@ export function ProjectShowcase() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => handleFilterChange(f.id)}
-                  className={`relative px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
-                      ? "text-white"
+                      ? "bg-[#0A1647] text-white shadow-2xs"
                       : "text-slate-600 hover:text-[#0A1647]"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="showcaseFilterPill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-[#0A1647]"
-                    />
-                  )}
-                  <span className="relative z-10">{f.label}</span>
+                  {f.label}
                 </button>
               );
             })}

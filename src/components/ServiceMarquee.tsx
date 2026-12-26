@@ -30,6 +30,7 @@ export function ServiceMarquee({ services }: ServiceMarqueeProps) {
                   alt={service.title}
                   width={540}
                   height={304}
+                  decoding="async"
                   draggable={false}
                   className="w-full h-full object-cover no-image-overlay"
                 />
@@ -50,6 +51,7 @@ export function ServiceMarquee({ services }: ServiceMarqueeProps) {
                   width={540}
                   height={304}
                   loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className="w-full h-full object-cover no-image-overlay"
                 />
