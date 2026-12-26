@@ -1,28 +1,95 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, FileText, Globe2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { motion } from "motion/react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  FileText,
+  Globe2,
+  Presentation,
+} from "lucide-react";
 import { SHOWCASE_ITEMS, type ShowcaseItem } from "@/data/content";
+import { DocumentPreviewDialog } from "@/components/DocumentPreviewDialog";
 
-type FilterType = "semua" | "digital" | "dokumen";
+type FilterType = "semua" | "dokumen" | "digital";
 
 const FILTERS: { id: FilterType; label: string }[] = [
   { id: "semua", label: "Semua" },
-  { id: "digital", label: "Web & Coding" },
   { id: "dokumen", label: "Dokumen" },
+  { id: "digital", label: "Web & Coding" },
 ];
+
+function WebPreviewVisual({ item }: { item: ShowcaseItem }) {
+  return (
+    <div className="w-[84%] rounded-xl bg-white border border-neutral-200/90 shadow-[0_12px_28px_-10px_rgba(11,18,32,0.16)] overflow-hidden transition-transform duration-300 group-hover:scale-[1.03]">
+      {/* Minimal browser bar */}
+      <div className="h-6 bg-neutral-100 border-b border-neutral-200/80 px-2.5 flex items-center justify-between">
+        <div className="flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-neutral-300" />
+          <span className="w-2 h-2 rounded-full bg-neutral-300" />
+          <span className="w-2 h-2 rounded-full bg-neutral-300" />
+        </div>
+        <span className="font-mono text-[9px] text-neutral-400 truncate max-w-[140px]">
+          {item.liveUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+        </span>
+      </div>
+      {/* Clean structured preview body */}
+      <div className="p-3.5 space-y-2.5 bg-white">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-extrabold text-neutral-950 truncate">
+            {item.title}
+          </span>
+          <span className="px-2 py-0.5 rounded-full bg-[#2400FF]/10 text-[#2400FF] text-[9px] font-bold whitespace-nowrap">
+            LIVE
+          </span>
+        </div>
+        <div className="space-y-1.5">
+          <div className="h-2 rounded-full bg-neutral-200/90 w-full" />
+          <div className="h-2 rounded-full bg-neutral-200/70 w-4/5" />
+        </div>
+        <div className="grid grid-cols-3 gap-1.5 pt-1">
+          {item.tags.slice(0, 3).map((t) => (
+            <div
+              key={t}
+              className="py-1 px-1.5 rounded-md bg-neutral-50 border border-neutral-200/70 text-center font-mono text-[8.5px] font-semibold text-neutral-600 truncate"
+            >
+              {t}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function ProjectShowcase() {
   const [activeFilter, setActiveFilter] = useState<FilterType>("semua");
+  const [previewItem, setPreviewItem] = useState<ShowcaseItem | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
 
   const filtered: ShowcaseItem[] =
     activeFilter === "semua"
       ? SHOWCASE_ITEMS
       : SHOWCASE_ITEMS.filter((item) => item.category === activeFilter);
 
+  const handleFilterChange = (id: FilterType) => {
+    setActiveFilter(id);
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
+    }
+  };
+
+  const scrollTrack = (direction: -1 | 1) => {
+    if (!trackRef.current) return;
+    trackRef.current.scrollBy({ left: direction * 356, behavior: "smooth" });
+  };
+
   return (
     <div className="space-y-4">
+      {/* Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="space-y-1">
           <h2
@@ -32,138 +99,203 @@ export function ProjectShowcase() {
             Contoh Tugas &amp; Proyek Selesai
           </h2>
           <p className="text-xs sm:text-sm text-neutral-500">
-            Sebagian karya web, aplikasi, dan tata letak dokumen yang pernah kami tangani.
+            Geser ke samping untuk melihat sample dokumen (pratinjau 60%) dan proyek web kami.
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div
-          role="tablist"
-          aria-label="Filter contoh hasil"
-          className="inline-flex items-center p-1 rounded-full bg-neutral-100 border border-neutral-200/80 self-start sm:self-auto"
-        >
-          {FILTERS.map((f) => {
-            const isActive = activeFilter === f.id;
-            return (
-              <button
-                key={f.id}
-                role="tab"
-                type="button"
-                aria-selected={isActive}
-                onClick={() => setActiveFilter(f.id)}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
-                  isActive
-                    ? "text-white"
-                    : "text-neutral-600 hover:text-neutral-950"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="showcaseFilterPill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-neutral-950"
-                  />
-                )}
-                <span className="relative z-10">{f.label}</span>
-              </button>
-            );
-          })}
+        {/* Filter Pills + Desktop Carousel Arrows */}
+        <div className="flex items-center justify-between sm:justify-end gap-2">
+          <div
+            role="tablist"
+            aria-label="Filter contoh hasil"
+            className="inline-flex items-center p-1 rounded-full bg-neutral-100 border border-neutral-200/80"
+          >
+            {FILTERS.map((f) => {
+              const isActive = activeFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  onClick={() => handleFilterChange(f.id)}
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                    isActive
+                      ? "text-white"
+                      : "text-neutral-600 hover:text-neutral-950"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="showcaseFilterPill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-neutral-950"
+                    />
+                  )}
+                  <span className="relative z-10">{f.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop Prev / Next Arrows */}
+          <div className="hidden sm:flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => scrollTrack(-1)}
+              aria-label="Geser proyek ke kiri"
+              className="w-8 h-8 rounded-full bg-white border border-neutral-200 hover:border-neutral-400 text-neutral-700 hover:text-neutral-950 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTrack(1)}
+              aria-label="Geser proyek ke kanan"
+              className="w-8 h-8 rounded-full bg-white border border-neutral-200 hover:border-neutral-400 text-neutral-700 hover:text-neutral-950 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Filtered Grid */}
-      <motion.div
-        layout
-        className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+      {/* Horizontal Scroll Track (Mobile swipe with peeking edges + Desktop 2-card carousel) */}
+      <div
+        ref={trackRef}
+        className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-5 sm:mx-0 sm:px-0 pb-3 pt-1 no-scrollbar scroll-smooth"
       >
-        <AnimatePresence mode="popLayout">
-          {filtered.map((item) => {
-            const isDigital = item.category === "digital";
-            const CardInner = (
-              <div className="h-full flex flex-col justify-between p-4 rounded-2xl bg-white border border-neutral-200/90 hover:border-neutral-400 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.08)]">
-                <div className="space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="w-8 h-8 rounded-xl bg-neutral-100 border border-neutral-200/80 text-neutral-800 flex items-center justify-center flex-shrink-0">
-                        {isDigital ? (
-                          <Globe2 className="w-4 h-4" aria-hidden="true" />
-                        ) : (
-                          <FileText className="w-4 h-4" aria-hidden="true" />
-                        )}
-                      </span>
-                      <span className="text-[11px] font-bold text-neutral-500">
-                        {item.categoryTag}
-                      </span>
-                      {item.highlightBadge && (
-                        <span className="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2400FF]/10 text-[#2400FF]">
-                          {item.highlightBadge}
-                        </span>
+        {filtered.map((item) => {
+          const isDoc = item.category === "dokumen";
+          const isPpt = item.samplePreview?.orientation === "landscape";
+
+          const CardBody = (
+            <article className="h-full flex flex-col rounded-3xl bg-white border border-neutral-200/90 hover:border-[#2400FF]/45 shadow-[0_6px_24px_-12px_rgba(11,18,32,0.08)] hover:shadow-[0_18px_36px_-14px_rgba(36,0,255,0.16)] overflow-hidden transition-all duration-200 hover:-translate-y-1">
+              {/* Top Visual Preview Box (matching reference anatomy) */}
+              <div className="relative h-48 bg-gradient-to-b from-[#EEF2FF]/90 to-[#F8FAFC] border-b border-neutral-100 flex items-center justify-center p-4 overflow-hidden">
+                {/* Top-Right Pill Badge */}
+                <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/95 border border-neutral-200/90 font-mono text-[10px] font-extrabold tracking-wider text-neutral-700 shadow-2xs">
+                  {item.codeBadge}
+                </span>
+
+                {item.samplePreview ? (
+                  <div
+                    className={`relative rounded-lg overflow-hidden border border-neutral-200/90 bg-white shadow-[0_14px_28px_-10px_rgba(11,18,32,0.22)] transition-transform duration-300 group-hover:scale-[1.04] ${
+                      isPpt ? "w-[86%] aspect-video" : "h-[164px] aspect-[210/297]"
+                    }`}
+                  >
+                    <img
+                      src={item.samplePreview.thumb}
+                      alt={`Pratinjau ${item.title}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top select-none"
+                    />
+                  </div>
+                ) : (
+                  <WebPreviewVisual item={item} />
+                )}
+              </div>
+
+              {/* Card Body */}
+              <div className="flex-1 p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-3">
+                  {/* Icon + Title + Accent Subtitle */}
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#2400FF]/8 text-[#2400FF] border border-[#2400FF]/15 flex items-center justify-center shrink-0 mt-0.5">
+                      {!isDoc ? (
+                        <Globe2 className="w-4.5 h-4.5" aria-hidden="true" />
+                      ) : isPpt ? (
+                        <Presentation className="w-4.5 h-4.5" aria-hidden="true" />
+                      ) : (
+                        <FileText className="w-4.5 h-4.5" aria-hidden="true" />
                       )}
                     </div>
-                    {item.liveUrl && (
-                      <ArrowUpRight
-                        className="w-4 h-4 text-neutral-400 group-hover:text-[#2400FF] transition-colors flex-shrink-0"
-                        aria-hidden="true"
-                      />
-                    )}
+                    <div className="min-w-0">
+                      <h3 className="font-extrabold text-[15px] text-neutral-950 group-hover:text-[#2400FF] transition-colors leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs font-bold text-[#2400FF] mt-0.5">
+                        {item.subtitle}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-sm text-neutral-950 group-hover:text-[#2400FF] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-neutral-600 leading-relaxed">
-                      {item.summary}
+                  {/* Summary */}
+                  <p className="text-xs text-neutral-600 leading-relaxed line-clamp-3">
+                    {item.summary}
+                  </p>
+
+                  {/* Left-Bordered Spec Callout Box (inspired by reference card) */}
+                  <div className="rounded-xl bg-neutral-50/90 border border-neutral-200/80 border-l-[3px] border-l-[#2400FF] px-3.5 py-2.5 space-y-1">
+                    <span className="block text-[10px] font-extrabold uppercase tracking-wider text-neutral-500">
+                      {item.specLabel}:
+                    </span>
+                    <p className="text-[11.5px] text-neutral-700 leading-relaxed">
+                      &ldquo;{item.specText}&rdquo;
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
+                {/* Footer Tags + Action Cue */}
+                <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
                   <div className="flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono text-[10px] font-medium px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-600"
+                        className="font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600 border border-neutral-200/60"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                  {item.liveUrl && (
-                    <span className="text-[11px] font-bold text-neutral-900 whitespace-nowrap">
-                      Live ↗
+
+                  {item.samplePreview ? (
+                    <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#2400FF] whitespace-nowrap shrink-0">
+                      <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Preview</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-neutral-900 group-hover:text-[#2400FF] transition-colors whitespace-nowrap shrink-0">
+                      <span>Live</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
                   )}
                 </div>
               </div>
-            );
+            </article>
+          );
 
-            return (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {item.liveUrl ? (
-                  <a
-                    href={item.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block h-full"
-                  >
-                    {CardInner}
-                  </a>
-                ) : (
-                  <div className="group h-full">{CardInner}</div>
-                )}
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
-      </motion.div>
+          const cardWrapperClass =
+            "group block w-[82vw] max-w-[325px] sm:w-[340px] sm:max-w-[340px] shrink-0 snap-center sm:snap-start text-left";
+
+          return item.samplePreview ? (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setPreviewItem(item)}
+              className={`${cardWrapperClass} cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2400FF] rounded-3xl`}
+            >
+              {CardBody}
+            </button>
+          ) : (
+            <a
+              key={item.id}
+              href={item.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cardWrapperClass}
+            >
+              {CardBody}
+            </a>
+          );
+        })}
+      </div>
+
+      {/* Interactive Document Preview Modal Viewer */}
+      <DocumentPreviewDialog
+        item={previewItem}
+        onClose={() => setPreviewItem(null)}
+      />
     </div>
   );
 }

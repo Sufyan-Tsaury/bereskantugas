@@ -181,3 +181,13 @@ details.faq-item:not([open])::details-content {
 .dock-safe {
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
 }
+
+/* ==================== HIDDEN SCROLLBAR FOR HORIZONTAL CAROUSEL ==================== */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

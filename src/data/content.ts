@@ -159,83 +159,207 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
+export interface SamplePage {
+  page: number;
+  src: string;
+  blurred: boolean;
+}
+
+export interface SamplePreview {
+  slug: string;
+  thumb: string;
+  orientation: "portrait" | "landscape";
+  totalPages: number;
+  originalPages: number;
+  pages: SamplePage[];
+}
+
 export interface ShowcaseItem {
   id: string;
+  codeBadge: string;
   title: string;
+  subtitle: string;
   category: "digital" | "dokumen";
   categoryTag: string;
   highlightBadge?: string;
   summary: string;
   details: string;
+  specLabel: string;
+  specText: string;
   tags: string[];
   liveUrl?: string;
+  samplePreview?: SamplePreview;
+}
+
+function buildSamplePages(
+  slug: string,
+  totalPages: number,
+  blurredPages: number[]
+): SamplePage[] {
+  const blurredSet = new Set(blurredPages);
+  return Array.from({ length: totalPages }, (_, index) => {
+    const pageNum = index + 1;
+    const padded = String(pageNum).padStart(2, "0");
+    return {
+      page: pageNum,
+      src: `/samples/${slug}/page-${padded}.webp`,
+      blurred: blurredSet.has(pageNum),
+    };
+  });
 }
 
 export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
+    id: "sample-praktikum",
+    codeBadge: "SAMPLE / 01",
+    title: "Laporan Praktikum",
+    subtitle: "12 Halaman · Siap Cetak & Rapi",
+    category: "dokumen",
+    categoryTag: "Laprak",
+    highlightBadge: "Pratinjau 60%",
+    summary:
+      "Penyusunan laporan praktikum terstruktur lengkap dengan tabel hasil pengamatan, gambar ber-caption, dan analisis sistematis.",
+    details:
+      "Format halaman presisi bebas tabel terpotong, konsisten dari sampul sampai lampiran. Identitas pribadi & sebagian halaman tengah disensor demi privasi.",
+    specLabel: "RINCIAN HASIL",
+    specText:
+      "Sampul standar kampus, daftar isi & tabel otomatis, pembahasan runtut, serta tata letak cetak siap kumpul.",
+    tags: ["Laprak", "MS Word", "12 Hal"],
+    samplePreview: {
+      slug: "praktikum",
+      thumb: "/samples/praktikum/thumb.webp",
+      orientation: "portrait",
+      totalPages: 12,
+      originalPages: 12,
+      pages: buildSamplePages("praktikum", 12, [5, 6, 7, 8, 9]),
+    },
+  },
+  {
+    id: "sample-makalah",
+    codeBadge: "SAMPLE / 02",
+    title: "Makalah Ilmiah",
+    subtitle: "Ringkasan 20 dari 45 Hal · Sitasi Rapi",
+    category: "dokumen",
+    categoryTag: "Makalah",
+    highlightBadge: "Pratinjau 60%",
+    summary:
+      "Makalah akademik lengkap dengan kata pengantar, daftar isi otomatis, pembahasan mendalam, dan daftar pustaka terstandar.",
+    details:
+      "Ditata menggunakan Heading Styles dan penomoran halaman Romawi–Arab terpisah. Dirangkum menjadi 20 halaman pratinjau dengan sensor identitas penuh.",
+    specLabel: "RINCIAN HASIL",
+    specText:
+      "Penomoran Romawi & Arab terpisah, sitasi Mendeley konsisten, margin & spasi rapi sesuai pedoman kampus.",
+    tags: ["Makalah", "Sitasi", "20 Hal"],
+    samplePreview: {
+      slug: "makalah",
+      thumb: "/samples/makalah/thumb.webp",
+      orientation: "portrait",
+      totalPages: 20,
+      originalPages: 45,
+      pages: buildSamplePages("makalah", 20, [7, 8, 9, 10, 11, 12, 13, 14]),
+    },
+  },
+  {
+    id: "sample-artikel",
+    codeBadge: "SAMPLE / 03",
+    title: "Artikel Jurnal Ilmiah",
+    subtitle: "12 Halaman · Standar Publikasi",
+    category: "dokumen",
+    categoryTag: "Artikel",
+    highlightBadge: "Pratinjau 60%",
+    summary:
+      "Artikel ilmiah terstruktur mulai dari abstrak, pendahuluan, metode, analisis, hingga kesimpulan dan daftar referensi rapi.",
+    details:
+      "Disusun mengikuti gaya selingkung artikel jurnal akademik dengan ejaan EYD V dan rujukan terverifikasi. Data penulis & afiliasi disensor halus.",
+    specLabel: "RINCIAN HASIL",
+    specText:
+      "Abstrak padat, alur argumen koheren, tata letak template jurnal presisi, dan bibliografi otomatis.",
+    tags: ["Artikel", "EYD V", "12 Hal"],
+    samplePreview: {
+      slug: "artikel",
+      thumb: "/samples/artikel/thumb.webp",
+      orientation: "portrait",
+      totalPages: 12,
+      originalPages: 12,
+      pages: buildSamplePages("artikel", 12, [5, 6, 7, 8, 9]),
+    },
+  },
+  {
+    id: "sample-ppt",
+    codeBadge: "SAMPLE / 04",
+    title: "Slide Presentasi (PPT)",
+    subtitle: "12 Slide 16:9 · Visual Bersih",
+    category: "dokumen",
+    categoryTag: "Slide PPT",
+    highlightBadge: "Pratinjau 60%",
+    summary:
+      "Desain deck presentasi modern dengan poin ringkas, hierarki tipografi kuat, dan tata letak bersih tanpa teks menumpuk.",
+    details:
+      "Mengubah materi panjang menjadi slide siap presentasi di kelas maupun seminar. Identitas penyaji & institusi telah disensor blur halus.",
+    specLabel: "RINCIAN HASIL",
+    specText:
+      "Layout 16:9 konsisten, poin padat mudah dibaca audiens, lengkap dengan visual terstruktur tiap slide.",
+    tags: ["PowerPoint", "16:9", "12 Slide"],
+    samplePreview: {
+      slug: "ppt",
+      thumb: "/samples/ppt/thumb.webp",
+      orientation: "landscape",
+      totalPages: 12,
+      originalPages: 12,
+      pages: buildSamplePages("ppt", 12, [5, 6, 7, 8, 9]),
+    },
+  },
+  {
     id: "tobiquest",
+    codeBadge: "WEB / 01",
     title: "TobiQuest",
+    subtitle: "Juara 1 M-One Telkomsel 2026",
     category: "digital",
     categoryTag: "Website & AI",
     highlightBadge: "Juara 1 Telkomsel 2026",
-    summary: "Platform belajar SD interaktif dengan Lite Mode (<500 KB) & Web Speech AI Mentor.",
+    summary:
+      "Platform belajar SD interaktif dengan Lite Mode (<500 KB) untuk jaringan terbatas dan Web Speech AI Mentor.",
     details:
-      "Aplikasi web edukasi ringan yang dirancang cepat untuk jaringan terbatas dan dilengkapi mentor suara interaktif berbasis browser.",
+      "Aplikasi web edukasi ringan yang dirancang cepat untuk daerah 3T dan dilengkapi mentor suara interaktif berbasis browser.",
+    specLabel: "HIGHLIGHT PROYEK",
+    specText:
+      "Arsitektur Next.js super ringan (<500 KB), navigasi ramah anak, dan panduan suara AI langsung di browser.",
     tags: ["Next.js", "Web Speech", "Responsive"],
     liveUrl: "https://tobiquest.vercel.app",
   },
   {
     id: "portal-hka",
+    codeBadge: "WEB / 02",
     title: "Portal Kelas HK A",
+    subtitle: "Sistem Informasi Kelas Terpadu",
     category: "digital",
     categoryTag: "Web App",
-    summary: "Portal akademik terpadu untuk presensi digital, jadwal dinamis & arsip 11 mata kuliah.",
+    summary:
+      "Portal akademik terpadu untuk presensi digital real-time, jadwal perkuliahan dinamis, dan arsip 11 mata kuliah.",
     details:
-      "Sistem informasi kelas berbasis Supabase untuk memudahkan akses jadwal kuliah, kehadiran real-time, dan repositori materi mahasiswa.",
+      "Sistem informasi kelas berbasis Supabase yang memudahkan mahasiswa mengakses jadwal, kehadiran, dan repositori materi kuliah.",
+    specLabel: "HIGHLIGHT PROYEK",
+    specText:
+      "Integrasi database Supabase, kontrol akses NIM terverifikasi, serta arsip materi 11 mata kuliah terstruktur.",
     tags: ["React", "Supabase", "Dashboard"],
     liveUrl: "https://hukum-keluarga-a-2025.vercel.app/",
   },
   {
     id: "iloveqyu",
+    codeBadge: "WEB / 03",
     title: "iLoveQyu PWA",
+    subtitle: "100% Client-Side PDF Tools",
     category: "digital",
     categoryTag: "PWA Utility",
-    summary: "Aplikasi web olah PDF cepat 100% client-side tanpa upload ke server demi privasi penuh.",
+    summary:
+      "Aplikasi web olah PDF cepat 100% client-side tanpa upload ke server demi menjaga privasi penuh dokumen pengguna.",
     details:
-      "Progressive Web App yang memproses dokumen langsung di browser pengguna dengan performa instan dan tampilan bersih.",
+      "Progressive Web App yang memproses dokumen langsung di perangkat pengguna dengan performa instan dan antarmuka bersih.",
+    specLabel: "HIGHLIGHT PROYEK",
+    specText:
+      "Zero-server processing langsung di browser, bisa diinstal sebagai PWA, cepat dan bebas risiko bocor data.",
     tags: ["PWA", "Client-Side", "PDF Tools"],
     liveUrl: "https://i-love-qyu.vercel.app",
-  },
-  {
-    id: "buku-ajar",
-    title: "Tata Letak Buku Ajar Manajemen Pendidikan",
-    category: "dokumen",
-    categoryTag: "Layout Dokumen",
-    highlightBadge: "Siap Cetak",
-    summary: "Penataan menyeluruh naskah buku ajar, daftar isi otomatis, margin cetak & konsistensi bab.",
-    details:
-      "Formatting naskah akademik skala penuh menggunakan Heading Styles, penomoran halaman otomatis, serta tata letak tipografi standar penerbitan kampus.",
-    tags: ["MS Word", "Typesetting", "Siap Cetak"],
-  },
-  {
-    id: "makalah-sitasi",
-    title: "Paket Format Makalah & Standarisasi Sitasi",
-    category: "dokumen",
-    categoryTag: "Dokumen Akademik",
-    summary: "Perapian struktur makalah, daftar pustaka otomatis, dan kesesuaian pedoman kampus.",
-    details:
-      "Standarisasi format bab, sitasi APA/Chicago, penomoran Romawi–Arab terpisah, serta penyelarasan tabel dan gambar agar bebas revisi teknis.",
-    tags: ["Makalah", "Sitasi", "Daftar Isi Otomatis"],
-  },
-  {
-    id: "laprak-ppt",
-    title: "Laporan Praktikum & Deck Presentasi",
-    category: "dokumen",
-    categoryTag: "Laprak & PPT",
-    summary: "Penyusunan laporan praktikum terstruktur lengkap dengan slide presentasi visual bersih.",
-    details:
-      "Integrasi dokumen laporan hasil pengamatan, tabel rapi, serta deck PPT ringkas yang siap dipresentasikan di kelas tanpa slide penuh teks.",
-    tags: ["Laprak", "PowerPoint", "Visual Bersih"],
   },
 ];
 
